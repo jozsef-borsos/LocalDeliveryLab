@@ -25,3 +25,35 @@ A tervezéshez és a hibakereséshez AI-t is használtam. A javaslatokat a sajá
 ## Következő lépés
 
 Ansible-lel szeretném automatizálni a labor felépítését. A próba akkor sikeres, ha egy frissen előkészített környezetben egy `git push` elindítja a Jenkins-futást, és a pipeline eljut a jóváhagyási pontig.
+
+## Új mérföldkő: automatizált kiépítés és ellenőrzött kiadás
+
+A helyi Gitea–Jenkins CI/CD labor kiépítése Ansible-lel automatizált.
+A teljes folyamatot külön, üres szolgáltatásadatokból induló
+környezetben is ellenőriztem.
+
+### Automatikus CI
+
+A Gitea-commit automatikusan elindítja a Sudoku-pipeline-t:
+.NET-build, 4 unit teszt, artifactkészítés és 4 artifactteszt.
+
+![Commitból tesztelt artifact](docs/sudoku-automated-ci.webp)
+
+### Kézi jóváhagyáshoz kötött kiadás
+
+Jóváhagyás után ZIP-csomag és SHA-256 ellenőrzőösszeg készül.
+Az ellenőrzőösszeg vizsgálata sikeres; elutasítás esetén
+nem keletkezik új kiadás.
+
+![Jóváhagyott és elutasított kiadás](docs/sudoku-release-approval-abort.webp)
+
+### Idempotens újrafuttatás
+
+A teljes kiépítés ismételt futtatása:
+105 sikeres task, 0 változás, 0 hiba.
+
+![Az Ansible-kiépítés változtatásmentes újrafuttatása](docs/ansible-idempotent-rerun.png)
+
+Külön automatizált állapotellenőrzés és commit–checkout működési
+próba is készült. A bemutatóképek válogatott konzolrészleteket
+tartalmaznak; a megvalósítás forrásai privát repókban maradnak.
